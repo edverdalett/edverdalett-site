@@ -138,14 +138,20 @@ dd{margin:.3rem 0 0;color:var(--tinta-suave);max-width:56ch}
 /* TESTIMONIALS */
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;max-width:var(--max);margin:3rem auto 0}
 .quotes blockquote{margin:0 0 1rem;font-size:1.2rem;color:var(--tinta);font-style:normal}
-.quotes figcaption{color:var(--cempasuchil-osc);font-weight:700}
+.quotes figcaption{display:flex;align-items:center;gap:.8rem;color:var(--cempasuchil-osc);font-weight:700}
+.quotes figcaption img{width:48px;height:48px;border-radius:50%;object-fit:cover}
 .disclaimer{max-width:var(--max);margin:2.5rem auto 0;font-size:.9rem;color:var(--tinta-suave)}
 @media (max-width:860px){.quotes{grid-template-columns:1fr}}
 
 /* BOOK */
-.book{max-width:760px;margin:0 auto;text-align:center}
-.book h2{font-size:clamp(2.2rem,5vw,3.6rem)}
-.book p{margin-inline:auto;font-size:1.15rem;color:var(--tinta-suave)}
+.book{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(2rem,6vw,5rem);max-width:960px;margin:0 auto;align-items:center}
+.book-cover img{width:100%;max-width:320px;box-shadow:0 18px 40px rgba(21,32,43,.28)}
+.book h2{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:.4rem}
+.book-sub{font-family:var(--serif);font-size:1.2rem;color:var(--tinta-suave)}
+.book-copy p{color:var(--tinta-suave)}
+.btn-outline{background:transparent;color:var(--tinta);border:1.5px solid var(--tinta);margin-top:.6rem}
+.btn-outline:hover{background:var(--tinta);color:var(--dia)}
+@media (max-width:760px){.book{grid-template-columns:1fr}.book-cover img{max-width:240px}}
 
 /* FAQ */
 .faq{margin-top:2rem}
