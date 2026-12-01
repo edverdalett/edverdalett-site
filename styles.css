@@ -149,7 +149,8 @@ dd{margin:.3rem 0 0;color:var(--tinta-suave);max-width:56ch}
 .book h2{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:.4rem}
 .book-sub{font-family:var(--serif);font-size:1.2rem;color:var(--tinta-suave)}
 .book-copy p{color:var(--tinta-suave)}
-.btn-outline{background:transparent;color:var(--tinta);border:1.5px solid var(--tinta);margin-top:.6rem}
+.book-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;margin-top:.6rem}
+.btn-outline{background:transparent;color:var(--tinta);border:1.5px solid var(--tinta)}
 .btn-outline:hover{background:var(--tinta);color:var(--dia)}
 @media (max-width:760px){.book{grid-template-columns:1fr}.book-cover img{max-width:240px}}
 
