@@ -58,7 +58,8 @@ p{margin:0 0 1rem;max-width:64ch}
 .dawn-1{background:var(--alba)}
 .dawn-2{background:var(--amanecer)}
 .day{background:var(--dia)}
-.day-2{background:var(--amanecer)}
+.day-2{background:var(--amanecer);position:relative;isolation:isolate}
+.day-2::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/marmol-dia.webp) center/cover no-repeat;opacity:.22;mix-blend-mode:multiply}
 .closing{background:var(--noche);color:var(--luz)}
 
 /* HERO */
