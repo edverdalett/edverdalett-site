@@ -113,6 +113,17 @@ blockquote{margin:2rem 0 0;font-family:var(--serif);font-style:italic;font-size:
 @media (max-width:640px){.wide img{aspect-ratio:4/3}.wide::after{background:linear-gradient(0deg,rgba(21,32,43,.9) 0,rgba(21,32,43,.3) 60%)}.wide figcaption{top:auto;bottom:1.2rem;transform:none}}
 @media (max-width:560px){.timeline li{grid-template-columns:1fr;gap:.2rem}}
 
+/* KINTSUGI: the night breaks into day along a gold-repaired crack */
+.kintsugi{background:var(--alba);line-height:0;margin-top:-1px}
+.kintsugi svg{display:block;width:100%;height:clamp(70px,9vw,140px)}
+.k-night{fill:var(--madrugada)}
+.k-gold{fill:none;stroke:url(#oro);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 3px rgba(242,198,107,.55))}
+.k-main{stroke-width:2.6}
+.k-branch{stroke-width:1.2}
+.kintsugi.is-on .k-main{transition:stroke-dashoffset 2.2s cubic-bezier(.6,.1,.3,1);stroke-dashoffset:0}
+.kintsugi.is-on .k-branch{transition:stroke-dashoffset .9s ease-out 1.6s;stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.k-gold{stroke-dashoffset:0!important;transition:none!important}}
+
 /* TOPICS */
 .topics{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem 3rem;max-width:var(--max);margin:3rem auto 0}
 .topics article{border-top:2px solid var(--cempasuchil);padding-top:1.2rem}
