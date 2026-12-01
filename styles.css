@@ -113,15 +113,13 @@ blockquote{margin:2rem 0 0;font-family:var(--serif);font-style:italic;font-size:
 @media (max-width:640px){.wide img{aspect-ratio:4/3}.wide::after{background:linear-gradient(0deg,rgba(21,32,43,.9) 0,rgba(21,32,43,.3) 60%)}.wide figcaption{top:auto;bottom:1.2rem;transform:none}}
 @media (max-width:560px){.timeline li{grid-template-columns:1fr;gap:.2rem}}
 
-/* ALBA: night dissolves into day through diffused warm light */
-.alba-luz{position:relative;height:clamp(240px,28vw,400px);overflow:hidden;margin-top:-1px;
-  background:linear-gradient(180deg,var(--madrugada) 0%,var(--madrugada) 8%,#566069 34%,#A59886 58%,#D9CBBB 80%,var(--alba) 100%)}
-.luces{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 35%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 35%,#000 62%,transparent 100%)}
-.luz{position:absolute;border-radius:50%;filter:blur(clamp(40px,5vw,80px))}
-.l1{width:max(240px,36vw);height:max(140px,18vw);left:-8%;top:34%;background:#E39B2D;opacity:.55}
-.l2{width:max(200px,28vw);height:max(120px,15vw);left:30%;top:40%;background:#F2C66B;opacity:.6}
-.l3{width:max(180px,24vw);height:max(110px,14vw);left:58%;top:28%;background:#E8A36A;opacity:.55}
-.l4{width:max(220px,30vw);height:max(130px,16vw);right:-10%;top:44%;background:#F5D489;opacity:.55}
+/* ALBA: soft fade from night to day */
+.alba-luz{height:clamp(120px,14vw,200px);margin-top:-1px;background:linear-gradient(180deg,var(--madrugada),var(--alba))}
+
+/* Day images slide in from the right, once */
+.anima .entra{opacity:0;transform:translateX(70px);transition:opacity 1s ease-out,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.anima .entra.dentro{opacity:1;transform:none}
+.split,.pillars,.session,.book{overflow-x:clip}
 
 /* TOPICS */
 .topics{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem 3rem;max-width:var(--max);margin:3rem auto 0}
