@@ -19,7 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/ed-hoy-color-812.webp" imagesrcset="img/ed-hoy-color-720.webp 720w, img/ed-hoy-color-812.webp 812w" imagesizes="(max-width: 860px) 100vw, 55vw">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
+<script src="js/consent.js?v=1"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,7 +92,7 @@
       <li><a href="#preguntas">Preguntas</a></li>
     </ul>
   </nav>
-  <a class="btn btn-sm" href="https://wa.me/525535616921?text=Hola%20Ed%2C%20quiero%20agendar%20una%20sesi%C3%B3n" rel="noopener">Agendar</a>
+  <a data-ubicacion="nav" class="btn btn-sm" href="https://wa.me/525535616921?text=Hola%20Ed%2C%20quiero%20agendar%20una%20sesi%C3%B3n" rel="noopener">Agendar</a>
 </header>
 
 <main id="contenido">
@@ -103,7 +104,7 @@
     <h1>Salir de la ansiedad empieza por entender a tu mente.</h1>
     <p class="lede">El camino para dejar de sufrir inicia cuando ves que tu mente lo crea. Te enseño a romper el ciclo de pensamientos que alimenta el miedo, la angustia y la culpa. No lo aprendí en un libro de texto: lo aprendí saliendo de ahí.</p>
     <div class="actions">
-      <a class="btn" href="https://wa.me/525535616921?text=Hola%20Ed%2C%20quiero%20agendar%20una%20sesi%C3%B3n" rel="noopener">Agenda tu sesión por WhatsApp</a>
+      <a data-ubicacion="hero" class="btn" href="https://wa.me/525535616921?text=Hola%20Ed%2C%20quiero%20agendar%20una%20sesi%C3%B3n" rel="noopener">Agenda tu sesión por WhatsApp</a>
       <a class="link" href="#historia">Conoce mi historia</a>
     </div>
     <p class="price-note">$1,200 MXN por sesión de 50 minutos</p>
@@ -236,7 +237,7 @@
         <li><strong>Elegimos el horario.</strong> Te paso los espacios disponibles y la forma de pago.</li>
         <li><strong>Tenemos la sesión.</strong> Salimos con algo concreto que puedes practicar desde ese día.</li>
       </ol>
-      <a class="btn" href="https://wa.me/525535616921?text=Hola%20Ed%2C%20quiero%20agendar%20una%20sesi%C3%B3n" rel="noopener">Agenda tu sesión por WhatsApp</a>
+      <a data-ubicacion="sesiones" class="btn" href="https://wa.me/525535616921?text=Hola%20Ed%2C%20quiero%20agendar%20una%20sesi%C3%B3n" rel="noopener">Agenda tu sesión por WhatsApp</a>
     </div>
     <figure class="portrait">
       <img src="img/ed-retrato-720.webp" srcset="img/ed-retrato-720.webp 720w, img/ed-retrato-1200.webp 1170w" sizes="(max-width: 860px) 90vw, 36vw" width="720" height="978" loading="lazy" alt="Retrato de Ed Verdalett sonriendo, con camisa negra">
@@ -276,8 +277,8 @@
       <p>Escribí este libro para poner en palabras lo que aprendí al observar mi propia mente: cómo el ego construye el sufrimiento y cómo dejar de identificarte con él. Son las mismas herramientas que uso en las sesiones.</p>
       <p class="book-where">Disponible en Amazon, en Kindle y en pasta blanda.</p>
       <div class="book-actions">
-        <a class="btn btn-outline" href="https://www.amazon.com.mx/dp/B0CFK6NCLJ" rel="noopener" target="_blank">Léelo hoy en Kindle</a>
-        <a class="link" href="https://www.amazon.com.mx/dp/B0CFD9M51R" rel="noopener" target="_blank">Prefiero el libro impreso</a>
+        <a data-formato="kindle" class="btn btn-outline" href="https://www.amazon.com.mx/dp/B0CFK6NCLJ" rel="noopener" target="_blank">Léelo hoy en Kindle</a>
+        <a data-formato="impreso" class="link" href="https://www.amazon.com.mx/dp/B0CFD9M51R" rel="noopener" target="_blank">Prefiero el libro impreso</a>
       </div>
     </div>
   </div>
@@ -301,7 +302,7 @@
       </details>
       <details>
         <summary>¿Cómo agendo?</summary>
-        <p>Escríbeme por WhatsApp al <a href="https://wa.me/525535616921">55 3561 6921</a>. Te respondo con horarios disponibles y la forma de pago.</p>
+        <p>Escríbeme por WhatsApp al <a data-ubicacion="faq" href="https://wa.me/525535616921">55 3561 6921</a>. Te respondo con horarios disponibles y la forma de pago.</p>
       </details>
       <details>
         <summary>¿Qué pasa en la primera sesión?</summary>
@@ -319,7 +320,7 @@
   <div class="narrow center">
     <h2 id="cierre-t">Déjame ayudarte.</h2>
     <p>Si llegaste hasta aquí, algo en ti ya está buscando la salida. Escríbeme.</p>
-    <a class="btn" href="https://wa.me/525535616921?text=Hola%20Ed%2C%20quiero%20agendar%20una%20sesi%C3%B3n" rel="noopener">Agenda tu sesión por WhatsApp</a>
+    <a data-ubicacion="cierre" class="btn" href="https://wa.me/525535616921?text=Hola%20Ed%2C%20quiero%20agendar%20una%20sesi%C3%B3n" rel="noopener">Agenda tu sesión por WhatsApp</a>
   </div>
 </section>
 
@@ -335,18 +336,18 @@
       <p>Mentoría 1:1 para salir de la ansiedad. Ciudad de México y en línea.</p>
     </div>
     <div>
-      <p><a href="https://wa.me/525535616921">WhatsApp 55 3561 6921</a></p>
+      <p><a data-ubicacion="pie" href="https://wa.me/525535616921">WhatsApp 55 3561 6921</a></p>
       <p><a href="https://www.instagram.com/verdalettt/" rel="noopener">Instagram @verdalettt</a></p>
     </div>
     <div>
-      <p><a href="privacidad.html">Aviso de privacidad</a></p>
+      <p><a href="privacidad.html">Aviso de privacidad</a> · <a href="#" data-cookies>Preferencias de cookies</a></p>
       <p class="fine">El acompañamiento de Ed Verdalett no es atención médica, psicológica ni psiquiátrica, y no sustituye un diagnóstico o tratamiento profesional.</p>
     </div>
   </div>
   <p class="fine copy">© 2026 Ed Verdalett</p>
 </footer>
 
-<a class="wa-float" href="https://wa.me/525535616921?text=Hola%20Ed%2C%20quiero%20agendar%20una%20sesi%C3%B3n" aria-label="Escribir a Ed por WhatsApp" rel="noopener">
+<a data-ubicacion="flotante" class="wa-float" href="https://wa.me/525535616921?text=Hola%20Ed%2C%20quiero%20agendar%20una%20sesi%C3%B3n" aria-label="Escribir a Ed por WhatsApp" rel="noopener">
   <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
 </a>
 <script>
