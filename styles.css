@@ -118,6 +118,9 @@ blockquote{margin:2rem 0 0;font-family:var(--serif);font-style:italic;font-size:
 .cortinilla.activa .capa-noche{position:absolute;inset:0;height:auto;will-change:transform}
 .cortinilla.activa .capa-dia{position:absolute;inset:0;display:flex;align-items:center;transform:translateX(100%);will-change:transform;box-shadow:-40px 0 80px rgba(0,0,0,.45)}
 .cortinilla.activa .capa-dia>.split{width:100%;padding-top:64px}
+/* cenefa: a strand of mala beads along the leading edge of the day panel */
+.capa-dia{position:relative}
+.capa-dia::before{content:"";position:absolute;top:0;bottom:0;left:0;width:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='22' viewBox='0 0 20 22'%3E%3Cline x1='10' y1='0' x2='10' y2='22' stroke='%23A8640E' stroke-width='1'/%3E%3Ccircle cx='10' cy='11' r='5.2' fill='%23E39B2D'/%3E%3Ccircle cx='8.6' cy='9.4' r='1.6' fill='%23fff' fill-opacity='.55'/%3E%3C/svg%3E") center top/20px 22px repeat-y;opacity:.32;pointer-events:none}
 
 /* TOPICS */
 .topics{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem 3rem;max-width:var(--max);margin:3rem auto 0}

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/ed-hoy-color-812.webp" imagesrcset="img/ed-hoy-color-720.webp 720w, img/ed-hoy-color-812.webp 812w" imagesizes="(max-width: 860px) 100vw, 55vw">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -352,13 +352,14 @@
 <script>
 (function(){
   var w=document.getElementById('cortinilla');if(!w)return;
-  var dia=w.querySelector('.capa-dia'),noche=w.querySelector('.capa-noche'),on=false,tick=false;
+  var dia=w.querySelector('.capa-dia'),noche=w.querySelector('.capa-noche'),on=false,cur=0,target=0,running=false;
   function fits(){return innerWidth>860&&dia.scrollHeight<=innerHeight&&!matchMedia('(prefers-reduced-motion: reduce)').matches;}
-  function setup(){var f=fits();if(f!==on){on=f;w.classList.toggle('activa',on);if(!on){dia.style.transform='';noche.style.transform='';}}update();}
-  function update(){tick=false;if(!on)return;var r=w.getBoundingClientRect(),d=w.offsetHeight-innerHeight;var p=Math.min(1,Math.max(0,-r.top/d));
-    var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;dia.style.transform='translateX('+((1-e)*100)+'%)';noche.style.transform='translateX('+(-e*25)+'%)';}
-  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update);}},{passive:true});
-  addEventListener('resize',setup);setup();
+  function measure(){var r=w.getBoundingClientRect(),d=w.offsetHeight-innerHeight;target=Math.min(1,Math.max(0,-r.top/d));}
+  function paint(p){var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;dia.style.transform='translate3d('+((1-e)*100)+'%,0,0)';noche.style.transform='translate3d('+(-e*25)+'%,0,0)';}
+  function loop(){cur+=(target-cur)*.09;if(Math.abs(target-cur)<.0008)cur=target;paint(cur);if(cur!==target){requestAnimationFrame(loop);}else{running=false;}}
+  function kick(){if(!on)return;measure();if(!running){running=true;requestAnimationFrame(loop);}}
+  function setup(){var f=fits();if(f!==on){on=f;w.classList.toggle('activa',on);if(!on){dia.style.transform='';noche.style.transform='';}else{measure();cur=target;paint(cur);}}kick();}
+  addEventListener('scroll',kick,{passive:true});addEventListener('resize',setup);setup();
 })();
 </script>
 </body>
