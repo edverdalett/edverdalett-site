@@ -3,7 +3,7 @@
    - ad_personalization queda SIEMPRE denegado: sitio de bienestar, sin remarketing.
    - Los eventos nunca llevan texto, solo ubicación, formato o número de pregunta. */
 (function(){
-  var GTM_ID = 'GTM-XXXXXXX'; // TODO: reemplazar con el ID real del contenedor
+  var GTM_ID = 'GTM-N93T9CTZ';
   var KEY = 'ev_consent';
   window.dataLayer = window.dataLayer || [];
   function gtag(){ dataLayer.push(arguments); }
