@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/ed-hoy-color-812.webp" imagesrcset="img/ed-hoy-color-720.webp 720w, img/ed-hoy-color-812.webp 812w" imagesizes="(max-width: 860px) 100vw, 55vw">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -283,7 +283,7 @@
   </div>
 </section>
 
-<section class="band day-2" id="preguntas" aria-labelledby="faq-t">
+<section class="band day-2 se-queda" id="preguntas" aria-labelledby="faq-t">
   <div class="narrow">
     <h2 id="faq-t">Preguntas frecuentes</h2>
     <div class="faq">
@@ -315,7 +315,7 @@
   </div>
 </section>
 
-<section class="band closing" aria-labelledby="cierre-t">
+<section class="band closing sube" aria-labelledby="cierre-t">
   <div class="narrow center">
     <h2 id="cierre-t">Déjame ayudarte.</h2>
     <p>Si llegaste hasta aquí, algo en ti ya está buscando la salida. Escríbeme.</p>
@@ -361,6 +361,11 @@
   function setup(){var f=fits();if(f!==on){on=f;w.classList.toggle('activa',on);if(!on){dia.style.transform='';noche.style.transform='';}else{measure();cur=target;paint(cur);}}kick();}
   addEventListener('scroll',kick,{passive:true});addEventListener('resize',setup);setup();
 })();
+</script>
+<script>
+(function(){var f=document.querySelector('.se-queda');if(!f)return;
+function set(){f.style.setProperty('--h',f.offsetHeight+'px');}
+set();addEventListener('resize',set);f.addEventListener('toggle',set,true);})();
 </script>
 </body>
 </html>

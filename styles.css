@@ -178,6 +178,11 @@ summary::after{content:"+";color:var(--cempasuchil-osc);font-family:var(--sans);
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:.8rem 0 0;color:var(--tinta-suave)}
 
+/* CIERRE: the dark closing panel rises over the FAQ, which stays put */
+.se-queda{position:sticky;top:min(0px,calc(100vh - var(--h,100vh)));z-index:0}
+.sube{position:relative;z-index:1;min-height:80vh;display:flex;align-items:center;justify-content:center;box-shadow:0 -40px 80px rgba(21,32,43,.35)}
+.sube h2{font-size:clamp(2.4rem,6vw,4.6rem)}
+
 /* FOOTER */
 .foot{background:var(--noche);color:var(--luz-suave);padding:0 clamp(1.2rem,5vw,3rem) 2rem;border-top:1px solid rgba(232,236,239,.1)}
 .crisis{max-width:var(--max);margin:0 auto;padding:1.6rem 0;border-bottom:1px solid rgba(232,236,239,.12)}
