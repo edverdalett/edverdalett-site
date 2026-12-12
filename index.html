@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/ed-hoy-real-941.webp" imagesrcset="img/ed-hoy-real-720.webp 720w, img/ed-hoy-real-941.webp 941w" imagesizes="(max-width: 860px) 100vw, 55vw">
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
 <script src="js/consent.js?v=2"></script>
 <script type="application/ld+json">
 {
@@ -82,6 +82,7 @@
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="progreso" aria-hidden="true"></div>
 
 <header class="nav">
   <a class="logo" href="#inicio" aria-label="Ed Verdalett, inicio">Ed Verdalett</a>
@@ -112,6 +113,28 @@
   <figure class="hero-img">
     <img src="img/ed-hoy-real-941.webp" srcset="img/ed-hoy-real-720.webp 720w, img/ed-hoy-real-941.webp 941w" sizes="(max-width: 860px) 100vw, 55vw" width="941" height="1340" alt="Ed Verdalett hoy, sonriendo, con chamarra negra" fetchpriority="high">
   </figure>
+</section>
+
+<!-- RESPIRA: el regalo antes de pedir nada -->
+<section class="band respira" id="respira" aria-labelledby="respira-t">
+  <div class="respira-wrap">
+    <div class="respira-copy">
+      <p class="kicker">Antes de seguir leyendo</p>
+      <h2 id="respira-t">Respira conmigo un minuto.</h2>
+      <p>Es lo primero que hago cuando la mente se acelera. Inhala en 4 segundos, sostén el aire 4 y suéltalo despacio en 6. Sigue el círculo. No tiene que salirte perfecto.</p>
+      <p class="respira-nota">Si te falta el aire o sientes dolor en el pecho, no esperes: llama al 911.</p>
+    </div>
+    <div class="respira-ejercicio">
+      <div class="circulo" data-fase="" aria-hidden="true">
+        <span class="anillo"></span>
+        <span class="nucleo"></span>
+      </div>
+      <p class="fase" aria-live="polite"><span class="fase-txt">Cuando quieras</span><span class="fase-num"></span></p>
+      <p class="ciclo">Inhala 4 · Sostén 4 · Exhala 6</p>
+      <button class="btn" type="button" data-respira>Empezar</button>
+      <p class="respira-sigue" hidden>Si quieres aprender a hacerlo cuando más lo necesitas, <a data-ubicacion="respira" href="https://wa.me/525535616921?text=Hola%20Ed%2C%20quiero%20agendar%20una%20sesi%C3%B3n" rel="noopener">escríbeme</a>.</p>
+    </div>
+  </div>
 </section>
 
 <section class="band night-2" aria-labelledby="miedo-t">
@@ -367,6 +390,48 @@
 (function(){var f=document.querySelector('.se-queda');if(!f)return;
 function set(){f.style.setProperty('--h',f.offsetHeight+'px');}
 set();addEventListener('resize',set);f.addEventListener('toggle',set,true);})();
+</script>
+<script>
+/* Respira conmigo: 4 inhala, 4 sostén, 6 exhala. Solo arranca si la persona lo pide. */
+(function(){
+  var r=document.getElementById('respira');if(!r)return;
+  var c=r.querySelector('.circulo'),txt=r.querySelector('.fase-txt'),num=r.querySelector('.fase-num'),
+      ciclo=r.querySelector('.ciclo'),btn=r.querySelector('[data-respira]'),sigue=r.querySelector('.respira-sigue');
+  var F=[['Inhala',4,'in'],['Sostén',4,'hold'],['Exhala',6,'out']],i=0,n=0,s=0,t=null,on=false;
+  function tick(){
+    if(s===0){var f=F[i];if(i===0){n++;ciclo.textContent='Ciclo '+n+' · Inhala 4 · Sostén 4 · Exhala 6';}
+      txt.textContent=f[0];c.style.transitionDuration=f[1]+'s';c.setAttribute('data-fase',f[2]);s=f[1];
+      if(n>=3&&i===2)sigue.hidden=false;}
+    num.textContent=s;s--;
+    if(s===0)i=(i+1)%3;
+    t=setTimeout(tick,1000);
+  }
+  function stop(){on=false;clearTimeout(t);c.style.transitionDuration='1.6s';c.setAttribute('data-fase','');
+    txt.textContent='Cuando quieras';num.textContent='';ciclo.textContent='Inhala 4 · Sostén 4 · Exhala 6';btn.textContent='Empezar de nuevo';}
+  btn.addEventListener('click',function(){if(on){stop();return;}on=true;i=0;n=0;s=0;btn.textContent='Detener';tick();});
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&on)stop();});
+})();
+</script>
+<script>
+/* Movimiento discreto: barra de progreso y titulares que aparecen suave. Nada si la persona pidió reducir movimiento. */
+(function(){
+  var bar=document.querySelector('.progreso');
+  function p(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';}
+  addEventListener('scroll',function(){requestAnimationFrame(p);},{passive:true});p();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('mov');
+  var heads=document.querySelectorAll('main h2');
+  heads.forEach(function(h){
+    var html=h.innerHTML.split(/(<[^>]+>|\s+)/).filter(Boolean),k=0,out='';
+    html.forEach(function(part){
+      if(/^\s+$/.test(part)||part.charAt(0)==='<'){out+=part;}
+      else{out+='<span class="w" style="--d:'+(k++*60)+'ms">'+part+'</span>';}
+    });
+    h.innerHTML=out;h.classList.add('rev');
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px'});
+  heads.forEach(function(h){io.observe(h);});
+})();
 </script>
 </body>
 </html>
