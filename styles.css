@@ -249,3 +249,19 @@ details p{margin:.8rem 0 0;color:var(--tinta-suave)}
 /* COLOR QUE REGRESA: la meditación entra en blanco y negro y recupera el color con el scroll */
 .mov .colorea{--p:0}
 .mov .colorea img{filter:grayscale(calc(1 - var(--p)))}
+
+/* LIBRO FÍSICO: portada con lomo y sombra, sin movimiento */
+.book-cover{perspective:1400px;display:flex;justify-content:center;padding:1rem 0 2.2rem}
+.libro{position:relative;width:min(100%,300px);aspect-ratio:480/710;transform-style:preserve-3d;transform:rotateY(22deg)}
+.libro img{position:absolute;inset:0;width:100%;height:100%;max-width:none;border-radius:1px 4px 4px 1px;box-shadow:none}
+.libro::before{content:"";position:absolute;inset:0;border-radius:1px 4px 4px 1px;background:linear-gradient(90deg,rgba(255,255,255,.16) 0,rgba(255,255,255,0) 3%,rgba(0,0,0,.25) 4.5%,rgba(0,0,0,0) 9%);z-index:2;pointer-events:none;transform:translateZ(.5px)}
+.libro::after{content:"";position:absolute;left:4%;right:-14%;bottom:-7%;height:9%;background:radial-gradient(closest-side,rgba(21,32,43,.38),rgba(21,32,43,0));transform:translateZ(-60px) rotateX(90deg);transform-origin:bottom;z-index:-1}
+.lomo{position:absolute;top:0;left:0;width:30px;height:100%;transform-origin:left center;transform:rotateY(90deg);background:linear-gradient(90deg,#0c0e0f,#1b1f22 45%,#0c0e0f);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0;color:#E8ECEF;font-family:var(--sans);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase}
+.lomo span{writing-mode:vertical-rl;white-space:nowrap}
+.lomo b{color:#E5C33B;font-weight:700}
+.book-inside{margin:1.6rem 0 1.4rem;padding:1.3rem 0;border-block:1px solid #DDD3C7}
+.book-inside h3{font-size:1.15rem;margin-bottom:.7rem}
+.book-inside ul{margin:0;padding-left:1.2rem;color:var(--tinta-suave)}
+.book-inside li{margin-bottom:.45rem;max-width:58ch}
+.book-short{margin:.8rem 0 0;font-family:var(--serif);font-style:italic;color:var(--tinta)!important}
+@media (max-width:760px){.libro{width:min(70vw,240px)}}
