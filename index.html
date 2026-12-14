@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/ed-hoy-real-941.webp" imagesrcset="img/ed-hoy-real-720.webp 720w, img/ed-hoy-real-941.webp 941w" imagesizes="(max-width: 860px) 100vw, 55vw">
-<link rel="stylesheet" href="styles.css?v=22">
+<link rel="stylesheet" href="styles.css?v=23">
 <script src="js/consent.js?v=2"></script>
 <script type="application/ld+json">
 {
@@ -225,7 +225,7 @@
   </div>
 
   <div class="pillars">
-    <figure>
+    <figure class="colorea">
       <img src="img/ed-meditacion-720.webp" width="720" height="993" loading="lazy" alt="Ed Verdalett meditando sentado en el piso de una habitación de piedra">
     </figure>
     <div class="pillar-list">
@@ -433,7 +433,7 @@ set();addEventListener('resize',set);f.addEventListener('toggle',set,true);})();
   heads.forEach(function(h){io.observe(h);});
 
   /* Revelado: la foto no crece; se abre la ventana desde el centro hasta el marco completo */
-  var rv=[].slice.call(document.querySelectorAll('.revela'));
+  var rv=[].slice.call(document.querySelectorAll('.revela, .colorea'));
   if(rv.length){
     var ticking=false;
     function upd(){ticking=false;var vh=innerHeight;

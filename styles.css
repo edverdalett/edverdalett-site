@@ -245,3 +245,7 @@ details p{margin:.8rem 0 0;color:var(--tinta-suave)}
 /* REVELADO: la foto ya está de su tamaño; primero se asoma el ojo y la ventana se abre hasta las esquinas */
 .mov .revela{--p:0}
 .mov .revela img{clip-path:inset(calc((1 - var(--p)) * 20%) calc((1 - var(--p)) * 47%) calc((1 - var(--p)) * 50%) calc((1 - var(--p)) * 23%) round calc(4px + (1 - var(--p)) * 10px));will-change:clip-path}
+
+/* COLOR QUE REGRESA: la meditación entra en blanco y negro y recupera el color con el scroll */
+.mov .colorea{--p:0}
+.mov .colorea img{filter:grayscale(calc(1 - var(--p)))}
