@@ -211,7 +211,9 @@ details p{margin:.8rem 0 0;color:var(--tinta-suave)}
 .cookies .btn{border:0;cursor:pointer;font:inherit;font-weight:700;min-width:7.5rem}
 
 /* RESPIRA: un minuto de calma antes de pedir nada */
-.respira{background:linear-gradient(180deg,var(--noche) 0,var(--noche-2) 100%);color:var(--luz);border-top:1px solid rgba(232,236,239,.06)}
+.respira{position:relative;background:radial-gradient(ellipse 55% 70% at 72% 50%,rgba(227,155,45,.09),rgba(227,155,45,0) 70%),var(--noche);color:var(--luz);border-top:1px solid rgba(232,236,239,.06);border-bottom:1px solid rgba(227,155,45,.22)}
+.respira::after{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#C9851F;box-shadow:0 0 0 5px var(--noche-2),0 0 14px rgba(227,155,45,.35)}
+@media (max-width:860px){.respira{background:radial-gradient(ellipse 90% 45% at 50% 62%,rgba(227,155,45,.09),rgba(227,155,45,0) 70%),var(--noche)}}
 .respira-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);max-width:var(--max);margin:0 auto;align-items:center}
 .respira-copy p{color:var(--luz-suave)}
 .respira-nota{font-size:.95rem;border-left:2px solid var(--cempasuchil);padding-left:.9rem;margin-top:1.6rem}
