@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/ed-hoy-real-941.webp" imagesrcset="img/ed-hoy-real-720.webp 720w, img/ed-hoy-real-941.webp 941w" imagesizes="(max-width: 860px) 100vw, 55vw">
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles.css?v=22">
 <script src="js/consent.js?v=2"></script>
 <script type="application/ld+json">
 {
@@ -146,7 +146,7 @@
       <p>Cuando los pensamientos no deseados toman el control, se escapa la oportunidad de estar en paz. Se puede aprender a soltarlos.</p>
       <blockquote>El peligro es real, pero el miedo es una elección.</blockquote>
     </div>
-    <figure class="frame past">
+    <figure class="frame past revela">
       <img src="img/ed-mirada-1200.webp" srcset="img/ed-mirada-720.webp 720w, img/ed-mirada-1200.webp 1170w" sizes="(max-width: 860px) 100vw, 40vw" width="1170" height="840" loading="lazy" alt="Ed Verdalett cubriéndose el rostro con la mano, con un ojo visible entre los dedos">
     </figure>
   </div>
@@ -431,6 +431,18 @@ set();addEventListener('resize',set);f.addEventListener('toggle',set,true);})();
   });
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px'});
   heads.forEach(function(h){io.observe(h);});
+
+  /* Revelado: la foto no crece; se abre la ventana desde el centro hasta el marco completo */
+  var rv=[].slice.call(document.querySelectorAll('.revela'));
+  if(rv.length){
+    var ticking=false;
+    function upd(){ticking=false;var vh=innerHeight;
+      rv.forEach(function(el){var r=el.getBoundingClientRect(),start=vh,end=vh*.5-r.height*.5;
+        var p=(start-r.top)/(start-end);p=p<0?0:p>1?1:p;p=p*p*(3-2*p);
+        el.style.setProperty('--p',p.toFixed(4));});}
+    function req(){if(!ticking){ticking=true;requestAnimationFrame(upd);}}
+    addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
+  }
 })();
 </script>
 </body>

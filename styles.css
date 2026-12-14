@@ -241,3 +241,7 @@ details p{margin:.8rem 0 0;color:var(--tinta-suave)}
 .progreso{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;background:var(--cempasuchil);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 .mov .rev .w{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .7s ease-out,transform .7s ease-out;transition-delay:var(--d)}
 .mov .rev.visto .w{opacity:1;transform:none}
+
+/* REVELADO: la foto ya está de su tamaño; primero se asoma el ojo y la ventana se abre hasta las esquinas */
+.mov .revela{--p:0}
+.mov .revela img{clip-path:inset(calc((1 - var(--p)) * 20%) calc((1 - var(--p)) * 47%) calc((1 - var(--p)) * 50%) calc((1 - var(--p)) * 23%) round calc(4px + (1 - var(--p)) * 10px));will-change:clip-path}
