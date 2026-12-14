@@ -265,3 +265,12 @@ details p{margin:.8rem 0 0;color:var(--tinta-suave)}
 .book-inside li{margin-bottom:.45rem;max-width:58ch}
 .book-short{margin:.8rem 0 0;font-family:var(--serif);font-style:italic;color:var(--tinta)!important}
 @media (max-width:760px){.libro{width:min(70vw,240px)}}
+
+/* LÍNEA DEL TIEMPO VIVA: el naranja baja con el scroll y enciende cada punto */
+.mov .timeline.viva{position:relative;--p:0}
+.mov .timeline.viva::after{content:"";position:absolute;left:-1px;top:0;height:var(--h,100%);width:2px;background:var(--cempasuchil);transform-origin:top;transform:scaleY(var(--p));pointer-events:none}
+.mov .timeline.viva li::before{background:var(--luz-suave);box-shadow:none;transition:background .4s,box-shadow .4s;z-index:1}
+.mov .timeline.viva li.on::before{background:var(--cempasuchil)}
+.mov .timeline.viva li:last-child.on::before{box-shadow:0 0 0 5px rgba(227,155,45,.25)}
+.mov .timeline.viva li p,.mov .timeline.viva li .age{transition:color .4s}
+.mov .timeline.viva li.on .age{color:var(--luz)}

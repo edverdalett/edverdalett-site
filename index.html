@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/ed-hoy-real-941.webp" imagesrcset="img/ed-hoy-real-720.webp 720w, img/ed-hoy-real-941.webp 941w" imagesizes="(max-width: 860px) 100vw, 55vw">
-<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="styles.css?v=25">
 <script src="js/consent.js?v=2"></script>
 <script type="application/ld+json">
 {
@@ -454,6 +454,18 @@ set();addEventListener('resize',set);f.addEventListener('toggle',set,true);})();
         el.style.setProperty('--p',p.toFixed(4));});}
     function req(){if(!ticking){ticking=true;requestAnimationFrame(upd);}}
     addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
+  }
+
+  /* Línea del tiempo: el naranja baja con el scroll y enciende cada punto al alcanzarlo */
+  var tl=document.querySelector('.timeline');
+  if(tl){
+    tl.classList.add('viva');
+    var items=[].slice.call(tl.children),tt=false;
+    function tlUpd(){tt=false;var r=tl.getBoundingClientRect(),y=innerHeight*.6-r.top,h=items[items.length-1].offsetTop+13;tl.style.setProperty('--h',h+'px');
+      var p=y/h;p=p<0?0:p>1?1:p;tl.style.setProperty('--p',p.toFixed(4));
+      items.forEach(function(li){li.classList.toggle('on',li.offsetTop+10<=y);});}
+    function tlReq(){if(!tt){tt=true;requestAnimationFrame(tlUpd);}}
+    addEventListener('scroll',tlReq,{passive:true});addEventListener('resize',tlReq);tlUpd();
   }
 })();
 </script>
